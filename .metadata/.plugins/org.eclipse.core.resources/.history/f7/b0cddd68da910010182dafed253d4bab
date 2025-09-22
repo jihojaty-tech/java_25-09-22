@@ -1,0 +1,32 @@
+package examStudent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Subject {
+	private List<String> list1 = new ArrayList<>();
+	
+	public Subject() {
+	}
+	
+	public void insertSub(Scanner sc) {
+		Student st = new Student();
+		list1.add("111, C , 250315~250415,3,홍길동,A강의장");
+		list1.add("222, C++ , 250415~250515,5,김길동,B강의장");
+		list1.add("333, Java , 250515~250615,2,박길동,C강의장");
+		list1.add("444, Pyton , 250615~250715,8,최길동,D강의장");
+		list1.add("555, HTML , 250715~250815,3,길길동,E강의장");
+		System.out.println("------------수강 목록------------");
+		System.out.println(list1);
+		System.out.println("-------------------------------");
+		System.out.println("수강신청할 학생을 선택해주세요");
+		String student = sc.next();
+//		if(list.contains(student)) {
+			
+//		}
+		
+
+	}
+
+}

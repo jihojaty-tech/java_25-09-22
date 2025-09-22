@@ -1,0 +1,116 @@
+package day17;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+enum Category{
+	// 상품 카테고리 
+	FOOD(0.1), // 식품 : 10%
+	CLOTHING(0.08), // 의류 : 8%
+	ELECTRONICS(0.15); // 전자제품 : 15%
+	
+	private final double vatRate; // final이라 get만 존재 set은 없음
+	
+	Category(double vatRate){
+		this.vatRate = vatRate;
+	}
+
+	public double getVatRate() {
+		return vatRate;
+	}
+	
+}
+
+public class EnumEx01 {
+	
+	public static void main(String[] args) {
+		// 물건의 객체를 생성하고, 물건의 정보를 출력
+		List<Product> list = new ArrayList<>();
+		Scanner sc = new Scanner(System.in);
+		int menu = 0;
+		
+		list.add(new Product("김밥", "food", 3900));
+		list.add(new Product("떡볶이", "food",4400));
+		list.add(new Product("청바지", "clothing", 29900));
+		list.add(new Product("후드티", "clothing", 39900));
+		list.add(new Product("폴드7", "electronic", 2139000));
+		list.add(new Product("애플워치7", "electronic", 539000));
+		list.add(new Product("Samsung TV", "electronic", 2139000));
+		
+		
+		while(menu != 3) {
+			System.out.println("====MENU====");
+			System.out.println("1.물건보기||2.가격보기||3.종료");
+			System.out.println("메뉴를 입력해주세요");
+			menu = sc.nextInt();
+			switch(menu) {
+			case 1 : 
+				System.out.println(list);
+				break;
+			}
+			
+		}
+	}
+
+}
+
+// 상품 클래스 : name, Category , price(원가)
+class Product{
+	private String name;
+	private String category;
+	private int price;
+	
+	public Product(String name,String category, int price) {
+		this.name = name;
+		this.category = category;
+		this.price = price;
+	}
+	
+	// 부가세 포함 가격 계산 메서드
+	public double total(String category) {
+		double total = 0;
+		switch(category) {
+		case "food" : 
+			total = price + (price * (price + Category.FOOD.getVatRate()));
+			return total;
+		case "clothing" : 
+			total = price + (price * (price + Category.CLOTHING.getVatRate()));
+			return total;
+		case "electronic" : 
+			total = price + (price * (price + Category.ELECTRONICS.getVatRate()));
+			return total;
+		}
+		return 0;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getCategory() {
+		return category;
+	}
+
+	public void setCategory(String category) {
+		this.category = category;
+	}
+
+	public int getPrice() {
+		return price;
+	}
+
+	public void setPrice(int price) {
+		this.price = price;
+	}
+
+	@Override
+	public String toString() {
+		return "상품명 : " + name + " \t분류 : " + category + " \t가격 : " + price;
+	}
+	
+}

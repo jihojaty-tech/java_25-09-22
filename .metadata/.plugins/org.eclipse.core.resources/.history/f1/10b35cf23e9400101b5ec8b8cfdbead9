@@ -1,0 +1,40 @@
+package day17;
+
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+public class File05 {
+	
+	public static void main(String[] args) throws IOException {
+		// test.txt 파일을 읽어들여 map 저장
+		/* 명단 출력 / 합계 / 평균 출력
+		 * 점수가 80점 이상인 학생의 명단과 인원수 출력
+		 * 
+		 * 읽어들이는 파일은 모두 String
+		 * 계산을 위해서는 변환이 필요
+		 * Integer.parseInt()
+		 * */
+		
+		BufferedReader br = new BufferedReader(new FileReader("D:\\web_0826_kmw\\memo\\test.txt"));
+		Map<String,String> map = new HashMap<>();
+		
+		try {
+			// 바이트 단위 스트림
+			int b = System.in.read(); // int로 리턴을 하지만 나오는건 char형태로 나옴
+			System.out.println((char)b); // char로 형변환해야 아스키코드로 출력을 안함
+			
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+			
+		
+		
+		
+	}
+	
+}

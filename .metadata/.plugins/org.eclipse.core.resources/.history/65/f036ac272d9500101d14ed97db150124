@@ -1,0 +1,17 @@
+package bank;
+
+import java.util.Scanner;
+
+public class BankMain {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		BankController bc = new BankController();
+		
+		while(true) {
+			System.out.println("1.입금||2.출금||3.송금||5.거래내역출력||5.종료");
+		}
+		
+	}
+	
+}

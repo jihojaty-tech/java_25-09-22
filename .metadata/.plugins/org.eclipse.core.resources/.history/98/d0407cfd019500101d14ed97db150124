@@ -1,0 +1,25 @@
+package day18;
+
+public class Thread04 {
+
+	public static void main(String[] args) {
+		/* critical section(임계영역,공유영역)
+		 * 두 개 이상의 Thread가 동시에 접근할 수 있는 구역
+		 * 동시에 여러개의 Thread가 공유영역의 값을 가지려고 하면 충돌이 발생할 수 있음
+		 * 교착상태(deadlock)
+		 * 한 순간에 하나의 Thread만 사용가능 : 세마포어(semaphore)
+		 * 세마포어를 얻은 Thread만 접근가능 / 나머지는 대기상태가 됨
+		 * 
+		 * 동기화(순서화) : synchronized
+		 * 동기화가 필요한 메서드 앞에 키워드로 선언
+		 * */
+		
+		/* Bank 클래스 생성
+		 * 계좌 1개 생성 : 급여통장 => 공유영역(static)
+		 * 홍길동 : hong / 부인 : hongwife
+		 * 잔액 : 500,000
+		 * */
+		
+	}
+	
+}

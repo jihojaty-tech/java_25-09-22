@@ -1,0 +1,69 @@
+package bank;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+
+//	=> 메서드
+//			- 입금
+//			- 출금
+//			- 송금(타 계좌로 송금)
+//			- 통장사용내역출력 
+//	위 메서드를 사용할때 마다 내역을 파일로 출력
+//	사용시 계속 파일로 저장해놔야 나중에 불러올 수 있음
+public class BankController {
+	private Map<String,Customer> bankMap = new HashMap<>();
+
+	// 계좌생성
+	public void addBank() {
+		Customer list1 = new Customer("미카사", "3333", 28000);
+		Customer list2 = new Customer("신형만", "1002", 320000);
+		Customer list3 = new Customer("아카자", "039002", 120000);
+		Customer list4 = new Customer("이기영", "110", 25000);
+		Customer list5 = new Customer("둘 리", "010", 10000);
+		this.bankMap.put("카카오뱅크", list1);
+		this.bankMap.put("우리은행", list2);
+		this.bankMap.put("국민은행", list3);
+		this.bankMap.put("신한은행", list4);
+		this.bankMap.put("기업은행", list5);
+	}
+			
+	public void printBank(Scanner sc) {
+		
+		System.out.println("거래하실 은행을 선택해주세요");
+		for(String s : bankMap.keySet()) {
+			System.out.print("은행명 : " + s);
+		}
+		
+		
+		
+	}
+	public void deposit(Scanner sc) {
+		
+		
+	}
+
+	public void withdrawal(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void remittance(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void breakdown(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void output(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+}

@@ -1,0 +1,39 @@
+package day16;
+
+public class AnonymousClass01 {
+
+	public static void main(String[] args) {
+		// 익명클래스(AnonymousClass) : 내부 클래스의 일종
+		/* 
+		 * 
+		 * 
+		 * - 인터페이스를 사용하여 객체를
+		 * */
+
+		AnonymousClass01 ac = new AnonymousClass01();
+		
+		// 익명클래스로 작업 하는 경우
+		// 인터페이스에 구현되는 값이 적고
+		// 여러번 호출하는 경우가 없으면 사용가능
+		ac.tv(new Power() {
+			public void trunOn() {
+				System.out.println("익명클래스 전원이 켜집니다.");
+			}
+			public void trunOFF() {
+				System.out.println("익명클래스 전원이 껍니다.");
+			}
+		});
+	}
+	
+	public void tv(Power p) {
+		p.trunOn();
+		System.out.println("TV가 정상 작동중.....");
+		p.trunOFF();
+	}
+
+}
+
+interface Power{
+	void trunOn();
+	void trunOFF();
+}

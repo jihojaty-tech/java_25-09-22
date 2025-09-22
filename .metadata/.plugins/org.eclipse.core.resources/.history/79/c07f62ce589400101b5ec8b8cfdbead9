@@ -1,0 +1,154 @@
+package day17;
+
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Scanner;
+
+public class WordController {
+	private HashMap<String,List<String>> word = new HashMap<>();
+	
+	
+	// 단어 등록
+	public void insertWord(Scanner sc) {
+		String finish;
+		List<String> list = new ArrayList<>();		
+		System.out.println("단어를 등록합니다");
+		System.out.print("등록할 단어 : ");
+		String word = sc.next();
+		int cnt = 0;
+		do{
+		System.out.print("단어 뜻 : ");
+		String mean = sc.next();
+		System.out.println("계속 입력하시겠습니까?(y/n)");
+		finish = sc.next();
+		finish.toLowerCase();
+		if(!finish.equals("y") && finish.equals("n")) {
+			System.out.println("오입력입니다");
+			cnt++;
+			if(cnt == 2) {
+				System.out.println("입력횟수 초과로 단어등록을 종료합니다");
+				return;
+			}
+		}
+		list.add(mean);
+		}while(!finish.equals("n"));
+		
+		this.word.put(word, list);
+		System.out.println("단어 등록완료!!");
+		
+	}
+
+
+//	public void searchWord(Scanner sc) {
+//		// 단어검색 
+//		System.out.println("검색 단어 : ");
+//		String word = sc.next();
+//		// containsKey : key가 map에 존재하는지 확인 => 있다면 true 없다면 false로 리턴
+//		if(map.containsKey(word)) {
+//			System.out.println("--검색결과--");
+//			System.out.println(word + " : "+map.get(word));
+//			return;
+//		}
+//		System.out.println("검색결과가 없습니다.");
+//		
+//	}
+	// 단어 검색
+	public void searchWord(Scanner sc) {
+		System.out.print("검색 단어 : ");
+		String search = sc.next();
+		if(word.containsKey(search)) {
+			System.out.println("====검색결과====");
+			System.out.println("검색 : "+ search + "검색결과 : "+ word.get(search));
+			return;
+		}
+		System.out.println("검색결과가 없습니다.");
+		
+	}
+
+
+
+	public void modifyWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+
+	public void printWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+
+	public void deleteWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+//
+	public void fileWriter(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+//
+//
+//	public void modifyWord(Scanner sc) {
+//		// 단어 수정 set이 없음
+//		System.out.println("수정할 단어 : ");
+//		String word = sc.next();
+//		if(map.remove(word) != null) {
+//			System.out.println("수정할 단어가 없습니다.");
+//			return;
+//		}
+//		System.out.println("수정할 뜻 입력 :");
+//		sc.nextLine();
+//		String mean = sc.nextLine();
+//		map.put(word, mean);
+//		System.out.println("수정완료!!");
+//	}
+//
+//	public void printWord(Scanner sc) {
+//		// 전체 단어 출력
+//		System.out.println("---단어장---");
+//		int cnt = 0;
+//		for(String s : map.keySet()) {
+//			cnt++;
+//			System.out.println(cnt + "." + s + " : " + map.get(s));
+//		}
+//		System.out.println("--------------");
+//		
+//	}
+//
+//	public void deleteWord(Scanner sc) {
+//		// 단어 삭제
+//		System.out.println("삭제할 단어 : ");
+//		String word = sc.next();
+//		if(map.remove(word) != null) {
+//			System.out.println("삭제할 단어가 없습니다.");
+//			return;
+//		}
+//		System.out.println("삭제 완료 !");
+//		
+//	}
+
+
+
+	@Override
+	public String toString() {
+		return "WordController [word=" + word + "]";
+	}
+
+	public HashMap<String, List<String>> getWord() {
+		return word;
+	}
+
+	public void setWord(HashMap<String, List<String>> word) {
+		this.word = word;
+	}
+
+
+	
+
+}

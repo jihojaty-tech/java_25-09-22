@@ -1,0 +1,12 @@
+package bank;
+
+import java.util.Scanner;
+
+public class BankMain {
+
+	public static void main(String[] args) {
+		
+		
+	}
+	
+}

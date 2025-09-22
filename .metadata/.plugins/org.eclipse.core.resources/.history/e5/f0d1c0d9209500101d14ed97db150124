@@ -1,0 +1,97 @@
+package bank;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
+
+//	=> 메서드
+//			- 입금
+//			- 출금
+//			- 송금(타 계좌로 송금)
+//			- 통장사용내역출력 
+//	위 메서드를 사용할때 마다 내역을 파일로 출력
+//	사용시 계속 파일로 저장해놔야 나중에 불러올 수 있음
+public class BankController {
+	private Map<String,Customer> bankMap = new HashMap<>();
+	private Map<String,Customer> myBank = new HashMap<>();
+	
+	// 계좌생성
+	public void addBank() {
+		Customer list1 = new Customer("미카사", "3333", 28000);
+		Customer list2 = new Customer("신형만", "1002", 320000);
+		Customer list3 = new Customer("아카자", "039002", 120000);
+		Customer list4 = new Customer("이기영", "110", 25000);
+		Customer list5 = new Customer("둘 리", "010", 10000);
+		this.bankMap.put("카카오뱅크", list1);
+		this.bankMap.put("우리은행", list2);
+		this.bankMap.put("국민은행", list3);
+		this.bankMap.put("신한은행", list4);
+		this.bankMap.put("기업은행", list5);
+	}
+	
+	// 계좌출력
+	public void printBank() {
+		int cnt = 0;
+		System.out.println("=====================등록된 계좌=====================");
+		for(String s : bankMap.keySet()) {
+			cnt++;
+			System.out.println(cnt+ "."+s+ bankMap.get(s));
+		}
+		System.out.println("===================================================");
+	}
+	
+	// 거래 할 계좌 선택
+	public Map<String,Customer> bankPick(Scanner sc) {
+		String choice = " ";
+		while(true) {
+		System.out.println("거래할 은행명을 입력해주세요");
+		System.out.print("은행명 입력 : ");
+		choice = sc.next();
+		if(bankMap.containsKey(choice)) {
+			myBank = bankMap;
+			return myBank;
+		} else {
+			System.out.println("등록되지 않은 은행명입니다. 다시 입력해주세요.");
+		}
+		}
+		
+	}
+	
+	// 입금
+	public void deposit(Scanner sc) {
+		System.out.println(myBank);
+		
+	}
+
+	// 출금
+	public void withdrawal(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+	// 송금
+	public void remittance(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	// 거래내역
+	public void breakdown(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	// 거래내역출력
+	public void output(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public String toString() {
+		return "["+bankMap + "]";
+	}
+
+}

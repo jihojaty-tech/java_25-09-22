@@ -1,0 +1,44 @@
+package day14;
+
+import java.util.HashMap;
+import java.util.Scanner;
+
+public class WordController {
+
+	// map을 사용하여 단어를 저장
+	private HashMap<String,String> map = new HashMap<>();
+	public void addWord() {
+		// 기본 단어 5가지 추가
+		map.put("apple", "사과");
+		map.put("banana", "바나나");
+		map.put("kiwi", "키위");
+		map.put("orange", "오렌지");
+		map.put("dog", "강아지");
+		
+	}
+	public void insertWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void searchWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	public void modifyWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void printWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void deleteWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+}

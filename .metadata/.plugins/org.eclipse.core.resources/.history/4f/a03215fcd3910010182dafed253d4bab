@@ -1,0 +1,31 @@
+package examStudent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+import studentManager.Subject;
+
+public class Student {
+
+	public static void main(String[] args) {
+		 List<String> list = new ArrayList<>();
+		
+//		public void insert(Scanner sc) {
+			Scanner sc = new Scanner(System.in);
+			System.out.println("학생등록을 시작합니다");
+			System.out.println("이름,나이,전화번호,지역순으로 입력해주세요");
+			sc.nextLine();
+			String student = sc.nextLine();
+			
+			list.add(student);
+			System.out.println("등록완료!");
+			System.out.println(list);
+	}
+		
+		
+	public Student() {
+	}
+	
+	}
+}

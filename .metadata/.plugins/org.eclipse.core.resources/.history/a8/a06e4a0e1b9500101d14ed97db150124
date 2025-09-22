@@ -1,0 +1,51 @@
+package bank;
+
+public class Customer {
+	private String userName;
+	private String bankNum;
+	private int money;
+//	Customer 클래스(계좌생성)
+//	은행명
+//	예금주명
+//	계좌번호
+//	잔액
+
+	public Customer(String userName,String bankNum, int money) {
+		this.userName = userName;
+		this.bankNum = bankNum;
+		this.money = money;
+	}
+
+	@Override
+	public String toString() {
+		return "  \t예금주 : " + userName + " \t계좌번호 : " + bankNum + "   \t 출금가능금액:" + money+ "원";
+	}
+
+
+	public String getUserName() {
+		return userName;
+	}
+
+	public void setUserName(String userName) {
+		this.userName = userName;
+	}
+
+	public String getBankNum() {
+		return bankNum;
+	}
+
+	public void setBankNum(String bankNum) {
+		this.bankNum = bankNum;
+	}
+
+	public int getMoney() {
+		return money;
+	}
+
+	public void setMoney(int money) {
+		this.money = money;
+	}
+	
+	
+	
+}

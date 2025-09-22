@@ -1,0 +1,59 @@
+package day15;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+
+public class Sale<K,V> {
+	private K menu; // String
+ 	private V price; // int
+ 	
+ 	private List<Order> order = new ArrayList<>();
+ 	
+ 	public Sale() {
+ 	}
+
+	public Sale(K menu, V price) {
+		this.menu = menu;
+		this.price = price;
+	}
+	
+	// 필요한 메서드 추가
+	// 메뉴 주문
+	// 메뉴주문 객체가 들어오면 내 주문내역list 에 추가
+	public void insertOrder(Order od) {
+		order.add(od);
+		System.out.println("주문완료!");
+	}
+	
+	// 주문 내역확인
+	public void printOrder() {
+		for(Order o : order) {
+			System.out.println(o);
+		}
+	}
+	
+	
+	public K getMenu() {
+		return menu;
+	}
+
+	public void setMenu(K menu) {
+		this.menu = menu;
+	}
+
+	public V getPrice() {
+		return price;
+	}
+
+	public void setPrice(V price) {
+		this.price = price;
+	}
+
+	@Override
+	public String toString() {
+		return menu + " : " + price;
+	}
+ 	
+}

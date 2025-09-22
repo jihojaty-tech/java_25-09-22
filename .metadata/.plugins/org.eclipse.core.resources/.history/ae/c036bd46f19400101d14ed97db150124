@@ -1,0 +1,19 @@
+package day18;
+
+public class Thread {
+	
+	public static void main(String[] args) {
+		// Thread(쓰레드) : 실제 작업을 수행하는 단위
+		/* - 프로그램이 실행되면 운영체제(OS)로 부터 메모리를 할당 받아 process의 상태가 됨
+		 * - process안에 작은 작업 단위 Tread 단위로 실제 작업을 수행
+		 * - Thread가 실제 CPU의 작업을 처리하는 단위
+		 * - multi-thread : 여러개의 thread가 동시에 수행되는 프로그램
+		 * - CPU는 시간을 잘게 쪼개서 thread를 번갈아 수행함(시분할 처리)
+		 * - 사용자들은 동시에 처리되는 듯한 효과를 가지게 됨
+		 * - thread는 각자 자신의 작업공간을 가짐 (context)
+		 * - 				 
+		 * */
+			
+	}
+
+}

@@ -1,0 +1,35 @@
+package day14;
+
+import java.util.Scanner;
+
+public class WordController {
+
+	public void addWord() {
+		
+	}
+
+	public void searchWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void insertWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void modifyWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void printWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	public void deleteWord(Scanner sc) {
+		// TODO Auto-generated method stub
+		
+	}
+}

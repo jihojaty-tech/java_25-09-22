@@ -1,0 +1,42 @@
+package bank;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class BankController {
+	private List<Bank> bank = new ArrayList<>();
+	private Customer myBank;
+	
+	public void addBank() {
+		bank.add(new Bank("우리은행"));
+		bank.add(new Bank("신한은행"));
+	}
+	
+	public void addCustomer() {
+		bank.get(0).addCustomer(new Customer(bank.get(0).getBankName(), "홍길동", "1001", 50000)); // 우리은행
+		bank.get(0).addCustomer(new Customer(bank.get(0).getBankName(), "신형만", "1002", 12000)); // 우리은행
+		bank.get(0).addCustomer(new Customer(bank.get(0).getBankName(), "봉미선", "1003", 32000)); // 우리은행
+		bank.get(1).addCustomer(new Customer(bank.get(1).getBankName(), "짱구", "2001", 25000)); // 신한은행
+		bank.get(1).addCustomer(new Customer(bank.get(1).getBankName(), "짱아", "2002", 20000)); // 신한은행
+	}
+
+	public void myBank(Scanner sc) {
+		// 내 계좌설정
+		System.out.println("---내 계좌 설정---");
+		this.myBank = searchBank(sc);
+		myBank.showAccountInfo();
+	}
+
+	private Customer searchBank(Scanner sc) {
+		// 내 계좌 리턴
+		System.out.println("은행 > ");
+		System.out.println("1.우리은행\n2.신한은행");
+		String num = sc.next();
+		if(!num.equals("1") || !num.equals("2")) {
+			System.out.println("은행선택오류!!");
+			return null;
+		}
+		return null;
+	}
+}

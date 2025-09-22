@@ -1,0 +1,41 @@
+package examStudent;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import studentManager.Subject;
+
+public class Student {
+	// 학번,이름,나이,전화번호,주소
+		//수강과목(subject[5] class) , cnt
+		private String stdNum;
+		private String stdName;
+		private int stdAge;
+		private String stdPhone;
+		private String stdAddress;
+		// 각자 본인이 신청한 수강목록
+		private List<Subject> subject = new ArrayList<>();
+	
+		private int cnt; // 수강과목수 (수강신청의 배열을 다루기 위한 index)
+		
+		// 생성자
+		public Student() {
+		}
+
+
+		public Student(String stdNum) {
+			this.stdNum = stdNum;
+		}
+
+		public Student(String stdNum, String stdName, int stdAge, String stdPhone, String stdAddress) {
+			super();
+			this.stdNum = stdNum;
+			this.stdName = stdName;
+			this.stdAge = stdAge;
+			this.stdPhone = stdPhone;
+			this.stdAddress = stdAddress;
+		
+		}
+		
+		
+	}

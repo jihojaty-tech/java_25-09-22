@@ -1,0 +1,84 @@
+package bank;
+
+import java.io.FileWriter;
+
+public class Customer {
+	private String bankName; // 은행명
+	private String name; // 예금주
+	private String account; // 계좌번호
+	private int balance; // 잔액
+	
+	public Customer(String bankName, String name, String account, int balance) {
+		super();
+		this.bankName = bankName;
+		this.name = name;
+		this.account = account;
+		this.balance = balance;
+	}
+	// 파일이름 리턴 메서드
+	private String getFileName() {
+		return name+"_" + bankName + ".txt";
+	}
+	// 파일에 기록
+	private void fileSave(String action,int amount) {
+		try {
+			FileWriter fw = new FileWriter(getFileName(),true); //계속 누적해서 파일에 기록
+			String data = action + " : " + amount + "원 입금완료 \n현재 잔액 : " + this.balance + "원";
+			fw.write(data);
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+	}
+	
+	// 입금
+	public void deposit(int amount) {
+		this.balance += amount;
+		System.out.println(amount + "원 입금완료 \n현재 잔액 : "+this.balance + "원");
+		// 파일로 출력
+	}
+	// 출금
+	
+	// 송금
+	
+	// 통장내역출력
+
+	public String getBankName() {
+		return bankName;
+	}
+
+	public void setBankName(String bankName) {
+		this.bankName = bankName;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getAccount() {
+		return account;
+	}
+
+	public void setAccount(String account) {
+		this.account = account;
+	}
+
+	public int getBalance() {
+		return balance;
+	}
+
+	public void setBalance(int balance) {
+		this.balance = balance;
+	}
+
+	@Override
+	public String toString() {
+		return "Customer [bankName=" + bankName + ", name=" + name + ", account=" + account + ", balance=" + balance
+				+ "]";
+	}
+	
+	
+}

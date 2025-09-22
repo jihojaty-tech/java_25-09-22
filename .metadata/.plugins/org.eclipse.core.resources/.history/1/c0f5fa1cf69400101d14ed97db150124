@@ -1,0 +1,8 @@
+package day17_exam;
+
+public class WordMain {
+	
+	public static void main(String[] args) {
+		
+	}
+}
